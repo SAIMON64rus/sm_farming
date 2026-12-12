@@ -7,6 +7,14 @@ class CfgPatches
 		requiredVersion = 0.1;
 		requiredAddons[] = {"DZ_Scripts"};
 	};
+
+	class Farming_castom
+	{
+		units[] = {};
+		weapons[] = {};
+		requiredVersion = 0.1;
+		requiredAddons[] = {"DZ_Scripts", "DZ_Gear_Cultivation", "DZ_Data"};
+	};
 };
 
 class CfgMods

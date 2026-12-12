@@ -1,0 +1,3 @@
+class CocaSeedsPack extends SeedPackBase
+{	
+}
