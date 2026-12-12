@@ -6,6 +6,7 @@ modded class ModItemRegisterCallbacks
 		pType.AddItemInHandsProfileIK("sm_GardenScissors", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/gear/pliers.anm");
 
 		string oneHandedProfile = "dz/anims/workspaces/player/player_main/player_main_1h.asi";
+		pType.AddItemInHandsProfileIK("Marijuana", oneHandedProfile, pBehavior, "dz/anims/anm/player/ik/gear/thermometer.anm");
 		string paperPacketGrip = "dz/anims/anm/player/ik/gear/powdered_milk.anm";
 		pType.AddItemInHandsProfileIK("Farming_RoseSeedsPack", oneHandedProfile, pBehavior, "dz/anims/anm/player/ik/gear/zucchini_seeds_pack.anm");
 		pType.AddItemInHandsProfileIK("sm_PaperPacket", oneHandedProfile, pBehavior, paperPacketGrip);

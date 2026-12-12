@@ -2,7 +2,7 @@ class CfgPatches
 {
 	class Farming_castom_Plants_Config
 	{
-		units[] = {"Plant_Garlic","Plant_Beetroot","Plant_Carrot","Plant_Cabbage","Plant_Onion","Plant_Rose","Farming_RosePetals"};
+		units[] = {"Plant_Garlic","Plant_Beetroot","Plant_Carrot","Plant_Cabbage","Plant_Onion","Plant_Rose","Farming_RosePetals","Plant_Coca","CocaList"};
 		weapons[] = {};
 		requiredVersion = 0.1;
 		requiredAddons[] = {"DZ_Gear_Cultivation","DZ_Gear_Food","DZ_Data","Farming_castom","Farming_Food_Data"};
@@ -57,12 +57,13 @@ class CfgHorticulture
 		class Plant_Coca
 		{
 			infestedTex = "sm_farming\cultivation\plants\coca\data\coca_plant_infested_co.paa";
-			infestedMat = "dz\gear\cultivation\data\Cannabis_plant.rvmat";
+			infestedMat = "sm_farming\cultivation\plants\coca\data\coca_plant.rvmat";
 			healthyTex = "sm_farming\cultivation\plants\coca\data\coca_plant_co.paa";
-			healthyMat = "dz\gear\cultivation\data\Cannabis_plant.rvmat";
+			healthyMat = "sm_farming\cultivation\plants\coca\data\coca_plant.rvmat";
 		};
 	};
 };
+class FoodAnimationSources;
 class CfgVehicles
 {
 	
@@ -81,7 +82,7 @@ class CfgVehicles
 		descriptionShort = "$STR_sm_harvest_cannabis_desc";
 	};
 
-	class CocaList: Inventory_Base
+	class CocaList: Edible_Base
 	{
 		scope=2;
 		displayName="$STR_sm_produce_coca";
@@ -91,17 +92,100 @@ class CfgVehicles
 		lootCategory="Crafted";
 		weight=14;
 		itemSize[]={1,1};
+		varQuantityInit=100;
+		varQuantityMin=0;
+		varQuantityMax=100;
+		quantityBar=0;
+		stackedUnit="";
+		inventorySlot[]=
+		{
+			"Ingredient",
+			"DirectCookingA",
+			"DirectCookingB",
+			"DirectCookingC",
+			"SmokingA",
+			"SmokingB",
+			"SmokingC",
+			"SmokingD"
+		};
 		hiddenSelections[]=
 		{
 			"cs_raw"
 		};
 		hiddenSelectionsTextures[]=
 		{
-			"sm_farming\cultivation\plants\coca\data\coca_leaves_co.paa"
+			"sm_farming\cultivation\plants\coca\data\coca_leaves_co.paa",
+			"sm_farming\cultivation\plants\coca\data\coca_leaves_baked_co.paa",
+			"sm_farming\cultivation\plants\coca\data\coca_leaves_boiled_co.paa",
+			"sm_farming\cultivation\plants\coca\data\coca_leaves_dried_co.paa",
+			"sm_farming\cultivation\plants\coca\data\coca_leaves_burnt_co.paa"
 		};
 		hiddenSelectionsMaterials[]=
 		{
-			"sm_farming\cultivation\plants\coca\data\coca_leaves.rvmat"
+			"sm_farming\cultivation\plants\coca\data\coca_leaves.rvmat",
+			"sm_farming\cultivation\plants\coca\data\coca_leaves_baked.rvmat",
+			"sm_farming\cultivation\plants\coca\data\coca_leaves_boiled.rvmat",
+			"sm_farming\cultivation\plants\coca\data\coca_leaves_dried.rvmat",
+			"sm_farming\cultivation\plants\coca\data\coca_leaves_burnt.rvmat"
+		};
+		class AnimationSources: FoodAnimationSources {};
+		class Food
+		{
+			class FoodStages
+			{
+				class Raw
+				{
+					visual_properties[]={0,0,0};
+					nutrition_properties[]={0,0,0,0,0};
+					cooking_properties[]={0,0};
+				};
+				class Baked: Raw
+				{
+					visual_properties[]={0,1,1};
+					cooking_properties[]={70,35};
+				};
+				class Boiled: Raw
+				{
+					visual_properties[]={0,2,2};
+					cooking_properties[]={70,45};
+				};
+				class Dried: Raw
+				{
+					visual_properties[]={0,3,3};
+					cooking_properties[]={70,30,80};
+				};
+				class Burned: Raw
+				{
+					visual_properties[]={0,4,4};
+					cooking_properties[]={100,20};
+				};
+			};
+			class FoodStageTransitions
+			{
+				class Raw
+				{
+					class ToBaked { transition_to=2; cooking_method=1; };
+					class ToBoiled { transition_to=3; cooking_method=2; };
+					class ToDried { transition_to=4; cooking_method=3; };
+					class AirDry { transition_to=4; cooking_method=4; };
+				};
+				class Dried
+				{
+					class ToBaked { transition_to=5; cooking_method=1; };
+					class ToBoiled { transition_to=5; cooking_method=2; };
+					class ToDried { transition_to=5; cooking_method=3; };
+					class Stable { transition_to=0; cooking_method=4; };
+				};
+				class Baked: Dried
+				{
+					class Stable { transition_to=4; cooking_method=4; };
+				};
+				class Boiled: Baked {};
+				class Burned
+				{
+					class Stable { transition_to=0; cooking_method=4; };
+				};
+			};
 		};
 		class DamageSystem
 		{
@@ -256,12 +340,12 @@ class CfgVehicles
 	class Plant_Coca: PlantBase
 	{
 		scope=2;
-		model="DZ\gear\cultivation\Cannabis_plant.p3d";
+		model="sm_farming\cultivation\plants\coca\coca_plant.p3d";
 		displayName="$STR_sm_plant_coca";
 		descriptionShort="$STR_sm_plant_coca_desc";
-		hiddenSelections[] = {"infestedParts","plantstage_04","plantstage_05"};
-		hiddenSelectionsTextures[] = {"sm_farming\cultivation\plants\coca\data\coca_plant_co.paa","sm_farming\cultivation\plants\coca\data\coca_plant_co.paa","sm_farming\cultivation\plants\coca\data\coca_plant_co.paa"};
-		hiddenSelectionsMaterials[] = {"dz\gear\cultivation\data\Cannabis_plant.rvmat","dz\gear\cultivation\data\Cannabis_plant.rvmat","dz\gear\cultivation\data\Cannabis_plant.rvmat"};
+		hiddenSelections[] = {"camo"};
+		hiddenSelectionsTextures[] = {"sm_farming\cultivation\plants\coca\data\coca_plant_co.paa"};
+		hiddenSelectionsMaterials[] = {"sm_farming\cultivation\plants\coca\data\coca_plant.rvmat"};
 		class Horticulture
 		{
 			GrowthStagesCount=6;

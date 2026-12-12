@@ -2,7 +2,7 @@ class CfgPatches
 {
 	class Farming_castomItems_Seeds
 	{
-		units[] = {"Farming_CarrotSeeds","Farming_GarlicSeeds","Farming_BeetrootSeeds","Farming_CabbageSeeds","Farming_OnionSeeds","Farming_RoseSeeds"};
+		units[] = {"Farming_CarrotSeeds","Farming_GarlicSeeds","Farming_BeetrootSeeds","Farming_CabbageSeeds","Farming_OnionSeeds","Farming_RoseSeeds","CocaSeeds"};
 		weapons[] = {};
 		requiredVersion = 0.1;
 		requiredAddons[] = {"DZ_Gear_Cultivation","DZ_Data","Farming_castom_Plants_Config"};

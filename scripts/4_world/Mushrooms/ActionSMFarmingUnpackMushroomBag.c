@@ -18,12 +18,3 @@ class ActionSMFarmingUnpackMushroomBag : ActionUnpackBox
 			packet.TryUnpack(action_data.m_Player);
 	}
 }
-
-modded class ActionConstructor
-{
-	override void RegisterActions(TTypenameArray actions)
-	{
-		super.RegisterActions(actions);
-		actions.Insert(ActionSMFarmingUnpackMushroomBag);
-	}
-}

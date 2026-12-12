@@ -7,5 +7,6 @@ modded class PluginRecipesManagerBase
 		RegisterRecipe(new SMFarmingCraftMushroomBag);
 		RegisterRecipe(new SMFarmingSealMushroomBag);
 		RegisterRecipe(new SMFarmingCutDriedVegetable);
+		RegisterRecipe(new SMFarmingRollCigarette);
 	}
 }
